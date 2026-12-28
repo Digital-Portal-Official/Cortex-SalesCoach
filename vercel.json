@@ -1,0 +1,24 @@
+{
+  "framework": null,
+  "buildCommand": "cd web && npm ci && npm run build",
+  "outputDirectory": "web/dist",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 300,
+      "includeFiles": "assets/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/home",
+      "destination": "/api/index"
+    }
+  ],
+  "regions": [
+    "dub1"
+  ]
+}
